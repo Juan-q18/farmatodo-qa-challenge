@@ -17,6 +17,7 @@ test.describe('Conteo de palabras', () => {
             })
             .toBe(4);
     });
+
     test('muestra 0 palabras cuando se borra el texto', async () => {
         await wordCounter.typeText('farmatodo cuida tu salud');
         await wordCounter.typeText('');
@@ -27,6 +28,7 @@ test.describe('Conteo de palabras', () => {
             })
             .toBe(0);
     });
+
     test('no cuenta espacios extra ni saltos de línea como palabras', async () => {
         await wordCounter.typeText('farmatodo    cuida\n\ntu   salud');
 
@@ -36,6 +38,7 @@ test.describe('Conteo de palabras', () => {
             })
             .toBe(4);
     });
+
     test('muestra "word" en singular con una sola palabra', async () => {
         await wordCounter.typeText('farmatodo');
 

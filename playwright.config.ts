@@ -15,8 +15,8 @@ export default defineConfig({
   use: {
     baseURL: 'https://wordcounter.net',
     trace: 'on-first-retry',
-    // La captura queda adjunta en el reporte para entender cada falla
-    screenshot: 'only-on-failure',
+    // La captura de página completa queda adjunta en el reporte para entender cada falla
+    screenshot: { mode: 'only-on-failure', fullPage: true },
   },
   // Cobertura cross-browser; en desarrollo se puede correr solo uno con --project=chromium
   projects: [
