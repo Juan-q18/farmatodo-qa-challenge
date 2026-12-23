@@ -21,11 +21,13 @@ export class WordCounterPage {
     }
     async getCounts(): Promise<{ words: number; characters: number }> {
         const text = await this.topCounter.innerText();
-        const match = text.match(/(\d+)\s+words?\s+(\d+)\s+characters?/i);
-        if (!match) {
-            throw new Error(`No se pudo leer el contador. Texto encontrado: "${text}"`);
-        }
-        return { words: Number(match[1]), characters: Number(match[2]) };
+        const match = text.match(/([\d,]+)\s+words?\s+([\d,]+)\s+characters?/i);
+        if (!match) { throw new Error(`No se pudo leer el contador. Texto encontrado: "${text}"`); }
+        // El sitio separa los miles con coma ("1,999"), así que la saco antes de convertir
+        return {
+            words: Number(match[1].replace(/,/g, '')),
+            characters: Number(match[2].replace(/,/g, '')),
+        };
     }
     async getTopKeywords(limit = 3): Promise<{ word: string; count: number }[]> {
         const rows = await this.keywordRows.all();

@@ -53,4 +53,15 @@ test.describe('Conteo de caracteres', () => {
             })
             .toBe(6);
     });
+    test('lee correctamente contadores de más de mil caracteres', async () => {
+        // 200 palabras de 9 letras + 199 espacios = 1999 caracteres
+        const text = 'farmatodo '.repeat(200).trim();
+        await wordCounter.typeText(text);
+
+        await expect
+            .poll(async () => (await wordCounter.getCounts()).characters, {
+                message: 'No se leyó bien un contador con separador de miles',
+            })
+            .toBe(1999);
+    });
 });
