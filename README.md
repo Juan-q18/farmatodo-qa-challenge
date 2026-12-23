@@ -47,7 +47,9 @@ esperado. Así se evitan tests inestables.
 
 ### Tests que fallan
 
-Dos tests fallan a propósito porque exponen defectos reales del sitio:
+Dos tests fallan a propósito porque exponen defectos reales del sitio. Como la
+suite corre en 3 navegadores, `npm test` muestra 6 tests fallados de 39
+(los mismos 2 en cada navegador):
 
 - **cuenta un emoji como un solo carácter**: el sitio cuenta el emoji como 2 caracteres.
 - **no excluye palabras en español que no son comunes**: la palabra "luna"
@@ -94,7 +96,8 @@ con el tamaño del texto. En memoria es O(n), porque se guarda la lista de palab
   por eso hay un test que lo valida.
 - En los textos de prueba del top 3 evité empates, porque el sitio no define
   en qué orden muestra dos palabras con la misma cantidad.
-- Considero que un emoji es un solo carácter, que es como lo percibe el usuario.
+- Un emoji cuenta como 1 carácter, incluso los compuestos (como 👍🏽 o 👨‍👩‍👧). Para eso
+  uso `Intl.Segmenter`, que cuenta los caracteres como los ve el usuario.
 - Los tests corren contra el sitio real, que es de terceros. Si cambia su
   estructura o su comportamiento, algunos tests pueden dejar de pasar.
 - Los puntos 1 y 4 están en el mismo repositorio, en carpetas separadas.

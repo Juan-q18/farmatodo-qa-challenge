@@ -17,8 +17,9 @@ Fecha: 22/12/2026
 - Evidencia: ![Contador con emoji](img/bug-01-emoji.png)
 - Test automatizado: "cuenta un emoji como un solo carácter" (`tests/character-count.spec.ts`)
 
-Para el usuario un emoji es un solo carácter. El conteo incorrecto afecta
-a quien escribe con un límite de caracteres (redes sociales, formularios).
+Para el usuario un emoji es un solo carácter, y el sitio no aclara que lo
+cuenta como 2. Quien usa el contador para respetar un límite de caracteres
+puede obtener un número distinto del que espera.
 
 ### BUG-02: El emoji aparece en Keyword Density pero no se cuenta como palabra
 
