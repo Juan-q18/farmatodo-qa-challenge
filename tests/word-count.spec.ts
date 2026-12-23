@@ -8,6 +8,7 @@ test.describe('Conteo de palabras', () => {
         wordCounter = new WordCounterPage(page);
         await wordCounter.goto();
     });
+
     test('cuenta correctamente las palabras de un texto simple', async () => {
         await wordCounter.typeText('farmatodo cuida tu salud');
 
@@ -20,6 +21,14 @@ test.describe('Conteo de palabras', () => {
 
     test('muestra 0 palabras cuando se borra el texto', async () => {
         await wordCounter.typeText('farmatodo cuida tu salud');
+
+        // Primero confirmo que contó las palabras; si no, el 0 del final podría ser el valor inicial
+        await expect
+            .poll(async () => (await wordCounter.getCounts()).words, {
+                message: 'El contador no llegó a contar las palabras antes de borrar',
+            })
+            .toBe(4);
+
         await wordCounter.typeText('');
 
         await expect
