@@ -9,7 +9,7 @@ Los puntos 2 y 3 (reportes) están en la carpeta `docs/`.
 
 ## Instalación
 
-    git clone 
+    git clone https://github.com/Juan-q18/farmatodo-qa-challenge.git
     cd farmatodo-qa-challenge
     npm install
     npx playwright install
@@ -23,17 +23,17 @@ el conteo de caracteres y las 3 palabras más repetidas de Keyword Density.
 
 Para correrla en los tres navegadores (Chromium, Firefox y WebKit):
 
-    npx playwright test
+    npm test
 
 Solo en Chromium, que es más rápido:
 
-    npx playwright test --project=chromium
+    npm run test:chromium
 
 Al terminar se genera un reporte HTML con los escenarios ejecutados,
 cuántos pasaron, cuántos fallaron y el detalle del error, con una captura
 de la página en los que fallan. Para abrirlo:
 
-    npx playwright show-report
+    npm run report
 
 ### Cómo está organizado
 
@@ -60,10 +60,12 @@ Están detallados en el reporte de fallas (`docs/reporte-fallas.md`).
 Lee un archivo de texto, cuenta palabras y caracteres, y muestra cada palabra
 con su frecuencia, ordenadas de mayor a menor (en caso de empate, alfabéticamente).
 
-    npx tsx word-frequency/wordFrequency.ts word-frequency/sample.txt
+    npm run word-frequency
 
-`sample.txt` tiene el texto de ejemplo de la consigna, y la salida coincide
-con la esperada. Se puede pasar cualquier otro archivo `.txt`.
+Corre el programa con `sample.txt`, que tiene el texto de ejemplo de la consigna.
+La salida coincide con la esperada. Para analizar otro archivo:
+
+    npx tsx word-frequency/wordFrequency.ts ruta/al/archivo.txt
 
 Criterios que tomé:
 
@@ -76,12 +78,14 @@ Criterios que tomé:
 
 Siendo n la cantidad de caracteres del texto y k la cantidad de palabras distintas:
 
-- Recorrer el texto para contar caracteres y separar palabras es O(n).
-- Contar las repeticiones con un Map también es O(n), porque cada
-  inserción o búsqueda es de tiempo constante.
-- Ordenar el resultado es O(k log k).
+- El texto se recorre una vez para contar los caracteres y separar las palabras: O(n).
+- Para contar las repeticiones se usa un Map, donde buscar y actualizar una
+  palabra es inmediato, así que contar todas también es O(n).
+- Al final se ordenan solo las palabras distintas: O(k log k).
 
-En total queda O(n + k log k). En memoria es O(k), por el Map con las palabras distintas.
+En total, O(n + k log k). Como en un texto real las palabras distintas son
+muchas menos que el total, en la práctica el costo crece de forma casi lineal
+con el tamaño del texto. En memoria es O(n), porque se guarda la lista de palabras.
 
 ## Supuestos
 
