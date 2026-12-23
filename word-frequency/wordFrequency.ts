@@ -8,8 +8,10 @@ export interface TextAnalysis {
 }
 
 export function analyzeText(text: string): TextAnalysis {
-  // Caracteres: todos menos los saltos de línea; un emoji cuenta como 1
-  const characters = [...text.replace(/[\r\n]/g, '')].length;
+  // Caracteres: todos menos los saltos de línea, contados como los ve el usuario
+  // (un emoji compuesto como 👍🏽 cuenta como 1)
+  const segmenter = new Intl.Segmenter('es', { granularity: 'grapheme' });
+  const characters = [...segmenter.segment(text.replace(/[\r\n]/g, ''))].length;
 
   // Palabras: letras o números, con apóstrofo o guion en el medio (don't, e-commerce)
   const tokens = text.toLowerCase().match(/[\p{L}\p{N}]+(?:['-][\p{L}\p{N}]+)*/gu) ?? [];
@@ -28,6 +30,7 @@ export function analyzeText(text: string): TextAnalysis {
 
   return { words: tokens.length, characters, frequencies };
 }
+
 export function formatReport(analysis: TextAnalysis): string {
   return [
     `${analysis.words} words`,
