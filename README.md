@@ -45,6 +45,11 @@ Como los contadores del sitio se actualizan un instante después de escribir,
 las validaciones usan `expect.poll`, que reintenta hasta obtener el valor
 esperado. Así se evitan tests inestables.
 
+El sitio es real y tiene publicidad, así que a veces tarda en cargar y
+no llega a procesar el texto a tiempo. Por eso cada test que falla se reintenta
+una vez: si pasa en el reintento, el reporte lo marca como "flaky". Los defectos
+reales fallan también en el reintento, así que siguen apareciendo como fallados.
+
 ### Tests que fallan
 
 Dos tests fallan a propósito porque exponen defectos reales del sitio. Como la

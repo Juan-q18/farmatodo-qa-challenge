@@ -5,7 +5,9 @@ export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 2 : 0,
+  // El sitio es real y tiene publicidad: a veces tarda en responder.
+  // Un reintento evita falsos fallos, y el reporte marca esos tests como "flaky".
+  retries: process.env.CI ? 2 : 1,
   workers: process.env.CI ? 1 : undefined,
   // list: progreso en consola; html: reporte resumen (ejecutados, pasados, fallados y error)
   reporter: [
